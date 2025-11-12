@@ -1,0 +1,6 @@
+from typing import Protocol, Any, AsyncIterator
+
+
+class TextToSqlGraph(Protocol):
+    async def run(self, query: str, session_id: str | None = None) -> dict: ...
+    async def stream(self, query: str, session_id: str | None = None) -> AsyncIterator[dict]: ...
